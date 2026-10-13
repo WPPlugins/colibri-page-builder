@@ -45,13 +45,19 @@ function assetsUrl()
 
 function devUrl($file, $path = "")
 {
-    if (defined('COLIBRI_LOCALHOST')) {
-        $ip = COLIBRI_LOCALHOST;
+    if (defined('EXTEND_BUILDER_DEV_URL')) {
+        $base = rtrim(EXTEND_BUILDER_DEV_URL, "/");
     } else {
-        $ip = "localhost";
+        if (defined('COLIBRI_LOCALHOST')) {
+            $ip = COLIBRI_LOCALHOST;
+        } else {
+            $ip = "localhost";
+        }
+
+        $base = "http://$ip:8080";
     }
 
-    return "http://$ip:8080" . ($path ? "/" . $path : "") . "/" . $file;
+    return $base . ($path ? "/" . $path : "") . "/" . $file;
 }
 
 function builderAssetPath($file, $path = "")
@@ -84,6 +90,7 @@ function registerBuilderAssets()
 
 function init_data() {
 	$init         = \ExtendBuilder\get_current_data();
+    //phpcs:ignore 		WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
 	$init_data    = apply_filters( prefix( 'init' ), array() );
 	$init['data'] = $init_data;
 
@@ -353,3 +360,6 @@ add_action(
 }, PHP_INT_MAX
 );
 
+add_action('admin_enqueue_scripts', function() {
+    wp_enqueue_style( 'colibri_admin_pages_css', assetUrl('css/adminpages.css') );
+});

@@ -65,13 +65,14 @@ class Notification
         $self = $this;
         add_action('admin_notices', function () use ($self) {
             ?>
-            <div data-cp-notification-name="<?php echo esc_attr($self->name); ?>" class="cp-notification notice notice-<?php echo esc_attr($self->type); ?> <?php echo($self->dismissible ? 'is-dismissible' : '') ?>">
+            <div data-cp-notification-name="<?php echo esc_attr($self->name); ?>" class=" colibri-notice cp-notification notice notice-<?php echo esc_attr($self->type); ?> <?php echo($self->dismissible ? 'is-dismissible' : '') ?>">
                 
                 
                 <?php
                 if ($self->handle) {
                     call_user_func($self->handle, $self->data);
                 } else {
+                    //phpcs:ignore 	WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
                     do_action(\Mesmerize\Notify\Notification::NOTIFICATION_ACTION_PREFIX . $self->name, $self->data);
                 }
                 ?>

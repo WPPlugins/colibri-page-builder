@@ -6,10 +6,7 @@ add_shortcode( 'colibri_breadcrumb_element', '\ExtendBuilder\colibri_breadcrumb_
 
 
 function colibri_breadcrumb_element_shortcode( $atts ) {
-    $colibri_breadcrumb_index = 0;
-    $colibri_breadcrumb_index = intval( get_theme_mod( 'colibri_breadcrumb_element_index', 0 ) );
-    set_theme_mod( 'colibri_breadcrumb_element_index',
-        $colibri_breadcrumb_index === PHP_INT_MAX ? 0 : $colibri_breadcrumb_index + 1 );
+    $colibri_breadcrumb_index = random_int( 1, PHP_INT_MAX );
     $atts = shortcode_atts(
         array(
             'id'               => 'colibri-breadcrumb-' . ( $colibri_breadcrumb_index ),
@@ -43,7 +40,7 @@ function colibri_breadcrumb_element_shortcode( $atts ) {
 
     ?>
 
-    <div class="<?= esc_attr($atts['id']) ?>-dls-wrapper breadcrumb-items__wrapper">
+    <div class="<?php echo esc_attr($atts['id']);  ?>-dls-wrapper breadcrumb-items__wrapper">
         <?php if ( $use_prefix ): ?>
             <span class="breadcrumb-items__prefix"><?php echo wp_kses_post($breadcrumb_prefix); ?></span>
         <?php endif; ?>
@@ -139,16 +136,16 @@ function colibri_breadcrumb_element_shortcode( $atts ) {
 
 
     ob_start();
-
+    //phpcs:ignore 	WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
     $breadcrumb_selector = strip_tags('#' . $atts['id']);
 
     ?>
     <style type="text/css">
         /* breadcrumb separator symbol */
 
-        <?php echo strip_tags($breadcrumb_selector); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped?>
+        <?php echo strip_tags($breadcrumb_selector); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.AlternativeFunctions.strip_tags_strip_tags?>
         .colibri-breadcrumb > li + li:before {
-            content: "<?php echo strip_tags($breadcrumb_separator); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped?>";
+            content: "<?php echo strip_tags($breadcrumb_separator); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.AlternativeFunctions.strip_tags_strip_tags?>";
             white-space: pre;
         }
     </style>

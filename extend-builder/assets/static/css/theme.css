@@ -3635,7 +3635,7 @@ hr {
     padding-right: calc(2 * 1rem); } }
 
 .wp-block-latest-comments .wp-block-latest-comments__comment-meta {
-  font-weight: bold; }
+  font-weight: normal; }
   .wp-block-latest-comments .wp-block-latest-comments__comment-meta .wp-block-latest-comments__comment-date {
     font-weight: normal; }
 
@@ -4012,7 +4012,9 @@ hr {
   z-index: 1; }
 
 .shape-layer {
-  z-index: 2; }
+  z-index: 2;
+  background-repeat: no-repeat;
+  background-size: cover; }
 
 .overlay-image-layer {
   z-index: 1; }
@@ -7938,6 +7940,8 @@ img {
 
 .h-hamburger-button {
   display: inline-block; }
+  .h-hamburger-button .h-icon-svg svg {
+    display: inline; }
 
 ul.colibri-menu.bordered-active-item > li {
   position: relative; }
@@ -7955,80 +7959,80 @@ ul.colibri-menu.bordered-active-item > li {
   ul.colibri-menu.bordered-active-item > li::after {
     bottom: 0.5em; }
 
-ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(current-menu-item)::before, ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(current-menu-item)::after {
+ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(.current-menu-item)::before, ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(.current-menu-item)::after {
   width: 100%;
   content: "";
   opacity: 0;
   -webkit-transition: all 0.3s;
   transition: all 0.3s; }
 
-ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(current-menu-item)::before {
+ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(.current-menu-item)::before {
   margin-top: -10px; }
 
-ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(current-menu-item)::after {
+ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(.current-menu-item)::after {
   margin-bottom: -10px; }
 
-ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(current-menu-item).hover::before, ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(current-menu-item).hover::after, ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(current-menu-item):hover::before, ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(current-menu-item):hover::after {
+ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(.current-menu-item).hover::before, ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(.current-menu-item).hover::after, ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(.current-menu-item):hover::before, ul.colibri-menu.bordered-active-item.effect-borders-in > li:not(.current_page_item):not(.current-menu-item):hover::after {
   opacity: 1;
   margin-top: 0;
   margin-bottom: 0; }
 
-ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(current-menu-item)::before, ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(current-menu-item)::after {
+ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(.current-menu-item)::before, ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(.current-menu-item)::after {
   opacity: 0;
   -webkit-transition: all 0.3s;
   transition: all 0.3s; }
 
-ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(current-menu-item)::before {
+ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(.current-menu-item)::before {
   margin-top: 10px; }
 
-ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(current-menu-item)::after {
+ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(.current-menu-item)::after {
   margin-bottom: 10px; }
 
-ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(current-menu-item).hover::before, ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(current-menu-item).hover::after, ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(current-menu-item):hover::before, ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(current-menu-item):hover::after {
+ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(.current-menu-item).hover::before, ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(.current-menu-item).hover::after, ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(.current-menu-item):hover::before, ul.colibri-menu.bordered-active-item.effect-borders-out > li:not(.current_page_item):not(.current-menu-item):hover::after {
   opacity: 1;
   margin-bottom: 0;
   margin-top: 0; }
 
-ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(current-menu-item)::before, ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(current-menu-item)::after {
+ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(.current-menu-item)::before, ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(.current-menu-item)::after {
   opacity: 0;
   width: 0;
   content: '';
   -webkit-transition: all 0.3s;
   transition: all 0.3s; }
 
-ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(current-menu-item)::before {
+ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(.current-menu-item)::before {
   left: 0em;
   right: auto; }
 
-ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(current-menu-item)::after {
+ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(.current-menu-item)::after {
   right: 0em;
   left: auto; }
 
-ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(current-menu-item).hover::before, ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(current-menu-item).hover::after, ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(current-menu-item):hover::before, ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(current-menu-item):hover::after {
+ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(.current-menu-item).hover::before, ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(.current-menu-item).hover::after, ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(.current-menu-item):hover::before, ul.colibri-menu.bordered-active-item.effect-borders-grow > li:not(.current_page_item):not(.current-menu-item):hover::after {
   opacity: 1;
   width: 100%; }
 
-ul.colibri-menu.bordered-active-item.effect-none > li:not(.current_page_item):not(current-menu-item)::before, ul.colibri-menu.bordered-active-item.effect-none > li:not(.current_page_item):not(current-menu-item)::after {
+ul.colibri-menu.bordered-active-item.effect-none > li:not(.current_page_item):not(.current-menu-item)::before, ul.colibri-menu.bordered-active-item.effect-none > li:not(.current_page_item):not(.current-menu-item)::after {
   opacity: 0;
   -webkit-transition: none;
   transition: none; }
 
-ul.colibri-menu.bordered-active-item.effect-none > li:not(.current_page_item):not(current-menu-item).hover::before, ul.colibri-menu.bordered-active-item.effect-none > li:not(.current_page_item):not(current-menu-item).hover::after, ul.colibri-menu.bordered-active-item.effect-none > li:not(.current_page_item):not(current-menu-item):hover::before, ul.colibri-menu.bordered-active-item.effect-none > li:not(.current_page_item):not(current-menu-item):hover::after {
+ul.colibri-menu.bordered-active-item.effect-none > li:not(.current_page_item):not(.current-menu-item).hover::before, ul.colibri-menu.bordered-active-item.effect-none > li:not(.current_page_item):not(.current-menu-item).hover::after, ul.colibri-menu.bordered-active-item.effect-none > li:not(.current_page_item):not(.current-menu-item):hover::before, ul.colibri-menu.bordered-active-item.effect-none > li:not(.current_page_item):not(.current-menu-item):hover::after {
   opacity: 1; }
 
-ul.colibri-menu.bordered-active-item.grow-from-left > li:not(.current_page_item):not(current-menu-item)::before, ul.colibri-menu.bordered-active-item.grow-from-left > li:not(.current_page_item):not(current-menu-item)::after {
+ul.colibri-menu.bordered-active-item.grow-from-left > li:not(.current_page_item):not(.current-menu-item)::before, ul.colibri-menu.bordered-active-item.grow-from-left > li:not(.current_page_item):not(.current-menu-item)::after {
   left: 0 !important;
   right: auto !important; }
 
-ul.colibri-menu.bordered-active-item.grow-from-right > li:not(.current_page_item):not(current-menu-item)::before, ul.colibri-menu.bordered-active-item.grow-from-right > li:not(.current_page_item):not(current-menu-item)::after {
+ul.colibri-menu.bordered-active-item.grow-from-right > li:not(.current_page_item):not(.current-menu-item)::before, ul.colibri-menu.bordered-active-item.grow-from-right > li:not(.current_page_item):not(.current-menu-item)::after {
   right: 0 !important;
   left: auto !important; }
 
-ul.colibri-menu.bordered-active-item.grow-from-center > li:not(.current_page_item):not(current-menu-item)::before, ul.colibri-menu.bordered-active-item.grow-from-center > li:not(.current_page_item):not(current-menu-item)::after {
+ul.colibri-menu.bordered-active-item.grow-from-center > li:not(.current_page_item):not(.current-menu-item)::before, ul.colibri-menu.bordered-active-item.grow-from-center > li:not(.current_page_item):not(.current-menu-item)::after {
   left: 50% !important;
   right: auto !important; }
 
-ul.colibri-menu.bordered-active-item.grow-from-center > li:not(.current_page_item):not(current-menu-item).hover::before, ul.colibri-menu.bordered-active-item.grow-from-center > li:not(.current_page_item):not(current-menu-item).hover::after, ul.colibri-menu.bordered-active-item.grow-from-center > li:not(.current_page_item):not(current-menu-item):hover::before, ul.colibri-menu.bordered-active-item.grow-from-center > li:not(.current_page_item):not(current-menu-item):hover::after {
+ul.colibri-menu.bordered-active-item.grow-from-center > li:not(.current_page_item):not(.current-menu-item).hover::before, ul.colibri-menu.bordered-active-item.grow-from-center > li:not(.current_page_item):not(.current-menu-item).hover::after, ul.colibri-menu.bordered-active-item.grow-from-center > li:not(.current_page_item):not(.current-menu-item):hover::before, ul.colibri-menu.bordered-active-item.grow-from-center > li:not(.current_page_item):not(.current-menu-item):hover::after {
   left: 0 !important;
   right: auto !important; }
 
@@ -9452,6 +9456,17 @@ figure {
   font-weight: inherit;
   color: inherit; }
 
+.colibri_logo_fancybox .fancybox-slide {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center; }
+
 .h-section > div {
   z-index: 1; }
   .h-section > div.h-separator {
@@ -10595,6 +10610,11 @@ body.quill-editor-active .h-ui-for-hop-heading .h-component-menu {
   margin-left: auto;
   margin-right: auto; }
 
+*:has(> .alignleft, > .alignright, > .aligncenter)::after {
+  content: "";
+  display: table;
+  clear: both; }
+
 #wpadminbar {
   text-align: initial; }
   #wpadminbar:before,
@@ -11122,11 +11142,14 @@ ul.ope-language-switcher.after-menu span {
       padding: 0;
       left: 0;
       top: 0; }
+      .woocommerce-page .content .h-section input[type=checkbox]:not(#extra-1),
+      .woocommerce-page .content .h-section input[type=radio]:not(#extra-1), .woocommerce .content .h-section input[type=checkbox]:not(#extra-1),
+      .woocommerce .content .h-section input[type=radio]:not(#extra-1) {
+        display: inline; }
     .woocommerce-page .content .h-section .wc-block-components-text-input input, .woocommerce .content .h-section .wc-block-components-text-input input {
       border: 1px solid #aaa; }
     .woocommerce-page .content .h-section .wc-block-components-text-input input + label, .woocommerce .content .h-section .wc-block-components-text-input input + label {
-      top: 2px;
-      left: 8px; }
+      color: rgba(18, 18, 18, 0.7); }
     .woocommerce-page .content .h-section .wc-block-components-radio-control__option, .woocommerce .content .h-section .wc-block-components-radio-control__option {
       display: -webkit-box;
       display: -ms-flexbox;
@@ -11198,6 +11221,40 @@ ul.ope-language-switcher.after-menu span {
   @media screen and (max-width: 768px) {
     .woocommerce-page .col-2, .woocommerce .col-2 {
       margin-top: 2rem; } }
+  .woocommerce-page .wp-block-woocommerce-product-filters .wc-block-product-filter-price-slider__range input:not(#extra-1):not(#extra-2), .woocommerce .wp-block-woocommerce-product-filters .wc-block-product-filter-price-slider__range input:not(#extra-1):not(#extra-2) {
+    -webkit-appearance: none;
+       -moz-appearance: none;
+            appearance: none;
+    background: transparent;
+    border: 0 !important;
+    display: block;
+    height: 0;
+    left: 0;
+    margin: 0;
+    outline: none;
+    padding: 0 !important;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 100%; }
+  .woocommerce-page .wp-block-woocommerce-product-filters .wp-block-woocommerce-product-filter-checkbox-list:not(#extra-1) .wc-block-product-filter-checkbox-list__items .wc-block-product-filter-checkbox-list__label, .woocommerce .wp-block-woocommerce-product-filters .wp-block-woocommerce-product-filter-checkbox-list:not(#extra-1) .wc-block-product-filter-checkbox-list__items .wc-block-product-filter-checkbox-list__label {
+    gap: 0; }
+  .woocommerce-page .wp-block-woocommerce-product-filters .wp-block-woocommerce-product-filter-checkbox-list:not(#extra-1) .wc-block-product-filter-checkbox-list__items .wc-block-product-filter-checkbox-list__text-wrapper, .woocommerce .wp-block-woocommerce-product-filters .wp-block-woocommerce-product-filter-checkbox-list:not(#extra-1) .wc-block-product-filter-checkbox-list__items .wc-block-product-filter-checkbox-list__text-wrapper {
+    margin-left: 25px; }
+  .woocommerce-page .wp-block-woocommerce-product-filters .wp-block-woocommerce-product-filter-checkbox-list:not(#extra-1) .wc-block-product-filter-checkbox-list__items .wc-block-product-filter-checkbox-list__mark, .woocommerce .wp-block-woocommerce-product-filters .wp-block-woocommerce-product-filter-checkbox-list:not(#extra-1) .wc-block-product-filter-checkbox-list__items .wc-block-product-filter-checkbox-list__mark {
+    height: 0.5em;
+    left: 4px;
+    padding: 0;
+    width: 0.5em;
+    top: 9px;
+    position: absolute; }
+  .woocommerce-page .wp-block-woocommerce-product-filters .wp-block-woocommerce-product-filter-checkbox-list:not(#extra-1) .wc-block-product-filter-checkbox-list__items .wc-block-product-filter-checkbox-list__input-wrapper:before, .woocommerce .wp-block-woocommerce-product-filters .wp-block-woocommerce-product-filter-checkbox-list:not(#extra-1) .wc-block-product-filter-checkbox-list__items .wc-block-product-filter-checkbox-list__input-wrapper:before {
+    height: 1em;
+    left: 0;
+    width: 1em;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+            transform: translateY(-50%); }
 
 html:not(#extra-1) #respond input#submit.loading, html:not(#extra-1) a.button.loading, html:not(#extra-1) button.button.loading, html:not(#extra-1) input.button.loading, html:not(#extra-1) .woocommerce #respond input#submit.loading, html:not(#extra-1) .woocommerce a.button.loading, html:not(#extra-1) .woocommerce button.button.loading, html:not(#extra-1) .woocommerce input.button.loading {
   opacity: .25;
@@ -11652,6 +11709,9 @@ body.woocommerce-cart {
 
 .woocommerce-checkout.woocommerce-page .wc-block-components-order-summary__content:not(#extra-1) .wc-block-components-product-metadata__description p {
   font-size: .875rem; }
+
+.woocommerce-checkout.woocommerce-page .wc-block-components-checkout-step__content .wc-block-components-address-form__state .wc-blocks-components-select__container {
+  margin-top: 0 !important; }
 
 .woocommerce-account.woocommerce-page .woocommerce-MyAccount-content {
   padding: 24px 40px;
@@ -12283,7 +12343,6 @@ body.woocommerce ul.products {
   padding-top: 15px; }
 
 #colibri .comment-respond .comment-reply-title {
-  font-family: Open Sans;
   font-weight: 600;
   font-size: 1.25em;
   color: black; }
@@ -12732,6 +12791,52 @@ h1, h2, h3, h4, h5, h6 {
 
 .main-row-inner > .h-col:first-child {
   width: 0; }
+
+/** wp6.9 fixes*/
+.has-fit-text.wp-block-heading,
+p.has-fit-text {
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-transition: none !important;
+  transition: none !important; }
+
+.wp-block-accordion-heading__toggle:not(.extra-1):not(.extra-2) {
+  background-color: inherit !important;
+  border: none;
+  padding: var(--wp--preset--spacing--20, 1em) 0;
+  text-align: inherit;
+  text-decoration: inherit; }
+
+.wp-block-accordion-heading__toggle:not(.extra-1):not(.extra-2):focus {
+  outline: none; }
+
+/*end*/
+/** wp6.9 fixes*/
+.has-fit-text.wp-block-heading,
+p.has-fit-text {
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-transition: none !important;
+  transition: none !important; }
+
+.h-section .wp-block-accordion-panel {
+  margin-top: 28px; }
+
+.wp-block-woocommerce-accordion-header .accordion-item__toggle:not(.extra-1):not(.extra-2),
+.wp-block-accordion-heading__toggle:not(.extra-1):not(.extra-2) {
+  background-color: inherit !important;
+  border: none;
+  padding: var(--wp--preset--spacing--20, 1em) 0;
+  text-align: inherit;
+  text-decoration: inherit; }
+
+.wp-block-woocommerce-accordion-header .accordion-item__toggle:not(.extra-1):not(.extra-2):focus,
+.wp-block-accordion-heading__toggle:not(.extra-1):not(.extra-2):focus {
+  outline: none; }
+
+/*end*/
+.wp-block-tab-list button {
+  padding: var(--wp--preset--spacing--20, 0.5em) var(--wp--preset--spacing--30, 1em); }
 
 .colibri-video-background:before {
   content: " ";

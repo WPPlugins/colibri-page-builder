@@ -28,6 +28,7 @@ class ColibriThemeDataImporter {
 	public function __construct() {
 		$current_data = [];
 
+        //phpcs:ignore 	WordPress.WP.DeprecatedFunctions.get_theme_dataFound
 		$this->page_builder_data          = get_theme_data();
 		$this->page_builder_data['rules'] = get_sheet_rules();
 
@@ -143,7 +144,12 @@ class ColibriThemeDataImporter {
 
 		foreach ( $data as $key => $value ) {
 			switch ( $key ) {
-
+				case 'hero.props.useWhiteText':
+					if ( $value === true ) {
+						$data[ 'title.style.color' ] = 'rgb(255,255,255)';
+						$data[ 'subtitle.style.color' ] = "rgb(255,255,255)";
+					}
+					break;
 
 				case 'logo.props.layoutType':
 					$data[ $key ] = $this->current_data["header_front_page"]["logo"]["props"]["layoutType"];

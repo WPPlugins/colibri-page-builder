@@ -7,6 +7,7 @@ function colibri_user_can_customize() {
 }
 
 function is_shortcode_refresh() {
+    //phpcs:ignore 	WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	return apply_filters( 'mesmerize_is_shortcode_refresh',
 		false );
 }
@@ -14,12 +15,15 @@ function is_shortcode_refresh() {
 // we are in browser preview
 function is_customize_changeset_preview() {
 	return \is_customize_preview()
+        //phpcs:ignore  WordPress.Security.NonceVerification.Recommended
 	       && ! isset( $_GET['customize_messenger_channel'] );
 }
 
 function is_customize_preview() {
 	$in_customizer       = \is_customize_preview()
+        //phpcs:ignore  WordPress.Security.NonceVerification.Recommended
 	                       && isset( $_GET['customize_messenger_channel'] );
+    //phpcs:ignore 	WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	$is_shortcode_render = apply_filters( 'mesmerize_is_shortcode_refresh',
 		false );
 
@@ -79,7 +83,7 @@ function colibri_editor_add_editor_role() {
 
 	add_role(
 		'colibri_content_editor',
-		__( 'Content Editor' ),
+		__( 'Content Editor', 'colibri-page-builder' ),
 		$capabilities
 	);
 }
@@ -272,7 +276,12 @@ add_action("colibri_importer_after_import", function() {
     ThemeDataAccess::getInstance()->moveFromOptionToFile();
 });
 
-function colibri_add_kss_allowed_elements($allowed_html = array()) {
+// Only the 'post' context; see colibri_get_svg_kses_allowed_elements() for why.
+function colibri_add_kss_allowed_elements($allowed_html = array(), $context = '') {
+
+    if ('post' !== $context) {
+        return $allowed_html;
+    }
 
     $svg_elements = array(
         'svg' =>
@@ -358,4 +367,4 @@ function colibri_add_kss_allowed_elements($allowed_html = array()) {
 
 }
 
-add_filter('wp_kses_allowed_html', '\ExtendBuilder\colibri_add_kss_allowed_elements');
+add_filter('wp_kses_allowed_html', '\ExtendBuilder\colibri_add_kss_allowed_elements', 10, 2);
